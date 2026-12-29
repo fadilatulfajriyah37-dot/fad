@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detektif Bahasa: Misi Kata Nyasar (Copy)</title>
+<style>
+:root{--bg:#c9f0ec;--bg2:#fff3c4;--card:#ffffff;--ink:#12324a;--mut:#4d6a7d;--pri:#0e8f9c;--priInk:#ffffff;--acc:#ffc93c;--ok:#1b8a4b;--okBg:#d8f5e3;--bad:#c2343a;--badBg:#fde1e1;--line:#9fd3cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c2230;--bg2:#10303f;--card:#143447;--ink:#eaf6f8;--mut:#a5c4cf;--pri:#34c2cf;--priInk:#06222b;--acc:#ffd466;--ok:#58e08f;--okBg:#12402a;--bad:#ff8a8f;--badBg:#4a2326;--line:#2a5568}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c2230;--bg2:#10303f;--card:#143447;--ink:#eaf6f8;--mut:#a5c4cf;--pri:#34c2cf;--priInk:#06222b;--acc:#ffd466;--ok:#58e08f;--okBg:#12402a;--bad:#ff8a8f;--badBg:#4a2326;--line:#2a5568}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.4;min-height:100vh}
+#app{max-width:620px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:2rem;line-height:1.1;margin:.2em 0}
+h2{font-size:1.3rem;margin:.2em 0}
+small{color:var(--mut);display:block;font-size:.8rem;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;margin:12px 0}
+.hero{text-align:center;padding:18px 6px 4px}
+.hero .sun{font-size:4rem}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--pri);color:var(--priInk);font-weight:700;padding:12px 16px;margin:10px 0;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.alt{background:var(--acc);color:#3b2a00}
+.ghost{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px;min-height:42px;min-width:42px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.lang{flex:1 1 150px;border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px;text-align:center;min-height:90px}
+.lang[aria-pressed="true"]{border-color:var(--pri);background:var(--okBg)}
+.lang b{display:block}
+input{width:100%;font:inherit;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .4s}
+.kiko{display:flex;gap:10px;align-items:center;margin:8px 0}
+.kiko>span{font-size:2.6rem}
+.bub{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;flex:1;font-size:.95rem}
+.bigb{display:block;margin:6px auto;font-size:5rem;line-height:1.1;background:var(--card);border:4px solid var(--line);border-radius:28px;padding:10px 26px}
+.opt{display:block;width:100%;min-height:58px;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:10px 14px;margin:9px 0;font-weight:700;font-size:1.25rem;box-shadow:0 4px 0 var(--line)}
+.opt:active{transform:translateY(3px);box-shadow:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt.e{font-size:2.8rem;min-height:92px;margin:4px 0}
+.opt:disabled{opacity:.5}
+.opt.good,.cd.good{border-color:var(--ok);background:var(--okBg);box-shadow:none}
+.opt.no{border-color:var(--bad);background:var(--badBg)}
+.fb{border-radius:16px;padding:10px 14px;margin:10px 0;font-weight:700;text-align:center}
+.fb.ok{background:var(--okBg);color:var(--ok)}
+mark{background:var(--acc);color:#3b2a00;border-radius:8px;padding:0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cd{display:block;width:100%;min-height:74px;margin:8px 0;background:var(--card);border:3px solid var(--line);border-radius:16px;font-weight:700;font-size:1.2rem;box-shadow:0 4px 0 var(--line)}
+.cd.big2{font-size:2.6rem}
+.cd.sel{border-color:var(--pri);background:var(--acc);transform:scale(1.05)}
+.cd:disabled{opacity:.8}
+.arena{position:relative;height:56vh;min-height:320px;overflow:hidden;border:3px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#8fdcf0,#2aa6c4)}
+.fall{position:absolute;top:-90px;font-size:2.2rem;line-height:1.1;padding:6px 10px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;text-align:center;transition:top 5s linear}.fw{font-size:1rem;font-weight:700}
+.wd{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px;margin:10px 0;min-height:76px}
+.wd:disabled{opacity:.5}
+.wd .em{font-size:2.2rem}
+.wd b{display:block}
+.wd .st{margin-left:auto;white-space:nowrap}
+.ans{min-height:58px;border:3px dashed var(--line);border-radius:16px;padding:8px;margin:10px 0;display:flex;gap:8px;flex-wrap:wrap;background:var(--card)}
+.chip{background:var(--acc);color:#3b2a00;font-weight:700;border:0;border-radius:12px;padding:8px 14px;min-height:46px;font-size:1.05rem}
+.chip.pool{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.chip:disabled{opacity:.25}
+.bridge{display:flex;justify-content:center;gap:4px;font-size:2rem}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.book div{background:var(--bg);border-radius:14px;padding:8px 12px}
+.stars{font-size:3rem;text-align:center}
+.stars span{display:inline-block;animation:pop .6s both}
+.cert{text-align:center;border:5px double var(--acc);background:var(--card);border-radius:22px;padding:18px;margin:12px 0}
+.cert .nm{font-size:1.8rem;font-weight:700}
+.pop{animation:pop .5s ease-out}.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mc{min-height:92px;background:var(--acc);color:#3b2a00;border:3px solid var(--line);border-radius:16px;font-size:1rem;font-weight:700;padding:6px;box-shadow:0 4px 0 var(--line)}.mc .fr{font-size:2rem}.mc .bk{display:none}.mc.up{background:var(--card);color:var(--ink)}.mc.up .bk{display:block}.mc.up .fr{display:none}.mc.done{background:var(--okBg);border-color:var(--ok);box-shadow:none}.big2{font-size:2rem}.big{font-size:3.6rem;line-height:1.1}.tk{font:inherit;font-size:1.3rem;background:none;color:inherit;border:0;border-bottom:3px dotted var(--line);padding:4px 3px;min-height:44px}.tk.hot{background:var(--acc);color:#3b2a00;border-radius:8px;border-bottom-color:transparent}.ship{text-align:center;font-size:1.6rem;margin:6px 0}.rp{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.9rem}.rp>span:first-child{flex:0 0 42%}.rb{flex:1;height:12px;background:var(--line);border-radius:8px;overflow:hidden}.rb i{display:block;height:100%;background:var(--ok)}
+.shake{animation:shake .35s}
+.flash{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:var(--acc);color:#3b2a00;font-weight:700;padding:8px 18px;border-radius:30px;z-index:9;animation:up .9s forwards;pointer-events:none}
+.sp,.cf{position:fixed;z-index:9;pointer-events:none}
+.sp{animation:sp .8s forwards}
+.cf{top:-30px;font-size:1.8rem;animation:cf 3s linear forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes up{to{transform:translate(-50%,-50px);opacity:0}}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:0}}
+@keyframes cf{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.pop,.shake,.stars span,.flash{animation:none}.cf{display:none}.fall{transition-duration:8s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function say(t){try{if(!window.speechSynthesis)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="id-ID";u.rate=.8;u.pitch=1.3;speechSynthesis.speak(u);return true}catch(e){return false}}
+
+/* ===== SUARA GAME (WebAudio, tanpa file) ===== */
+let AC=null,mute=false,BG=null,mi=0;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+function tone(f,t0,d,type,v){const a=ac();if(!a||mute)return;const o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+t0;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}
+const SFX={tap:()=>tone(520,0,.08,"square",.06),pop:()=>tone(880,0,.1,"sine",.14),good:()=>[523,659,784].forEach((f,i)=>tone(f,i*.08,.2,"triangle",.18)),bad:()=>{tone(190,0,.2,"sawtooth",.09);tone(140,.12,.25,"sawtooth",.09)},star:()=>tone(1175,0,.25,"triangle",.15),win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.3,"triangle",.2))};
+const M=[523,587,659,784,880,784,659,587];
+function bgm(on){clearInterval(BG);BG=null;if(on&&!mute)BG=setInterval(()=>{tone(M[mi%8]/2,0,.4,"sine",.035);if(mi%2===0)tone(M[(mi*3)%8],0,.25,"triangle",.025);mi++},420)}
+function tgl(){mute=!mute;ac();bgm(!mute);const b=$("#sn");if(b)b.textContent=mute?"🔇":"🔊"}
+
+/* ===== BANK KATA (mudah diganti / ditambah) ===== */
+const L={
+ jw:{n:"Bahasa Jawa",s:"Jawa",f:"🏯",w:{makan:"mangan",minum:"ngombe",rumah:"omah",air:"banyu",ayam:"pitik",tidur:"turu",pulang:"mulih",ikan:"iwak",kecil:"cilik",besar:"gedhe",nasi:"sega",mandi:"adus",belajar:"sinau",teman:"kanca"}},
+ su:{n:"Bahasa Sunda",s:"Sunda",f:"🌄",w:{makan:"dahar",minum:"nginum",rumah:"imah",air:"cai",ayah:"bapa",ayam:"hayam",ibu:"indung",pulang:"mulih",ikan:"lauk",kecil:"leutik",besar:"gede",nasi:"sangu",teman:"babaturan"}},
+ ba:{n:"Bahasa Bali",s:"Bali",f:"🌺",w:{rumah:"umah",air:"yeh",ayah:"bapa",ayam:"siap",pulang:"mulih",kecil:"cenik",besar:"gede"}},
+ bg:{n:"Bahasa Bugis",s:"Bugis",f:"⛵",w:{makan:"manre",minum:"minung",rumah:"bola",air:"uwae",ayah:"ambo",ayam:"manu",ibu:"indo"}},
+ ss:{n:"Bahasa Sasak (NTB)",s:"Sasak",f:"🌋",w:{makan:"mangan",minum:"inum",rumah:"bale",air:"aik",ayah:"amaq",ayam:"manok",ibu:"inaq",kecil:"kodek",besar:"belek"}},
+ mg:{n:"Bahasa Manggarai (NTT)",s:"Manggarai",f:"🏝️",w:{makan:"hang",minum:"inung",rumah:"mbaru",air:"wae",ayah:"ame",ayam:"manuk",ibu:"ende"}}
+};
+const V=[["makan","🍚"],["minum","🥤"],["rumah","🏠"],["air","💧"],["ayah","👨"],["ayam","🐔"],["ibu","👩"],["tidur","😴"],["pulang","🚶"],["ikan","🐟"],["kecil","🐜"],["besar","🐘"],["nasi","🍙"],["mandi","🛁"],["belajar","📚"],["teman","🧒"]];
+
+/* ===== STATE & PEMBANTU ===== */
+const S={lang:"jw",name:"",done:{},score:0,combo:0,miss:0,run:0,book:{},wi:0,hard:false,st:{},wrong:{},tr:{},mine:[]};
+let TM=null;
+const hit=t=>t.replace(/[<>&"]/g,"");
+const clr=()=>{clearInterval(TM);TM=null};
+function later(fn,ms){const t=S.run;setTimeout(()=>{if(t===S.run)fn()},ms)}
+const learn=k=>{S.book[S.lang+":"+k]=1};
+const prog=p=>{const e=$("#pg");if(e)e.style.width=p+"%"};
+function good(){S.combo++;S.score+=10+Math.min(S.combo,5)*2;const e=$("#sc");if(e)e.textContent="⭐ "+S.score;SFX.good();if(S.combo>=3)flash("🔥 Kombo x"+S.combo+"!")}
+function bad(){S.combo=0;SFX.bad()}
+function flash(t){const f=document.createElement("div");f.className="flash";f.textContent=t;document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
+function shake(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
+function burst(el,em){const r=el.getBoundingClientRect();for(let i=0;i<7;i++){const s=document.createElement("span");s.className="sp";s.textContent=em||"✨";s.style.left=r.left+r.width/2+"px";s.style.top=r.top+r.height/2+"px";s.style.setProperty("--dx",(Math.random()*140-70)+"px");s.style.setProperty("--dy",(-30-Math.random()*90)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),800)}}
+function confetti(){const c=["🎉","⭐","✨","🎊","🌟","💎"];for(let i=0;i<34;i++){const s=document.createElement("span");s.className="cf";s.textContent=rnd(c);s.style.left=Math.random()*96+"%";s.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}}
+const sndBtn=()=>`<button class="ghost" id="sn" onclick="tgl()" aria-label="Suara">${mute?"🔇":"🔊"}</button>`;
+const kiko=t=>`<div class="kiko"><span>🦜</span><div class="bub">${t}</div></div>`;
+
+/* ===== DATA GAME ===== */
+const T={makan:"Setelah pulang sekolah, aku mau {w}.",minum:"Aku haus, jadi aku mau {w} segelas air.",rumah:"Sepulang sekolah, aku langsung pulang ke {w}.",air:"Tolong ambilkan {w} putih untuk adik.",ayah:"{w} membaca koran di teras.",ayam:"Di halaman ada {w} yang sedang mencari makan.",ibu:"{w} memasak sayur di dapur.",tidur:"Adik sudah {w} di kamar.",pulang:"Sore ini kami {w} ke rumah nenek.",ikan:"Kucing itu suka makan {w}.",kecil:"Semut itu sangat {w}.",besar:"Gajah itu sangat {w}.",nasi:"Ibu menanak {w} untuk makan malam.",mandi:"Setiap pagi aku {w} sebelum berangkat sekolah.",belajar:"Malam ini aku mau {w} membaca buku.",teman:"Dia adalah {w} baikku di sekolah."};
+const SCN=[["🏠","Kamu mengobrol dengan nenek di rumah.","d"],["🏫","Kamu menjawab pertanyaan Bu Guru di kelas.","i"],["🛒","Kamu menawar di pasar. Penjualnya paham bahasa daerah dan bahasa Indonesia.","k"],["🤝","Ada teman baru dari pulau lain yang tidak paham bahasa daerahmu.","i"],["🇮🇩","Kamu membaca teks saat upacara bendera.","i"],["🌳","Kamu bermain dengan sepupu di halaman rumah.","k"],["🏥","Kamu bertanya kepada dokter di puskesmas.","i"],["📞","Kamu menelepon kakek dan nenek di desa yang hanya lancar bahasa daerah.","d"]];
+const CAT={campur:"Kata campur (alih kode)",kalimat:"Susunan kalimat",lafal:"Menyimak dan lafal",situasi:"Ketepatan situasi",pasangan:"Mencocokkan kata daerah dan Indonesia"};
+const EM=Object.fromEntries(V);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const av=()=>V.filter(v=>L[S.lang].w[v[0]]);const N=()=>S.hard?8:5;const opts3=k=>sh([k,...sh(av().map(v=>v[0]).filter(x=>x!==k)).slice(0,S.hard?3:2)]);
+function rec(c,ok){const a=S.st[c]||(S.st[c]=[0,0]);a[1]++;if(ok)a[0]++}
+function wr(k){if(k)S.wrong[k]=(S.wrong[k]||0)+1}
+
+/* ===== PULAU ===== */
+const WD=[
+{n:"Pulau Kata Nyasar",e:"🔍",d:"Temukan kata bahasa ibu yang nyasar, lalu ganti!",b:"🔍 Mata Detektif",g:g1},
+{n:"Pulau Kalimat Campur",e:"🧵",d:"Rapikan kalimat campur menjadi bahasa Indonesia!",b:"🌉 Perapi Kalimat",g:g2},
+{n:"Pulau Telinga Detektif",e:"👂",d:"Dengar Kiko, pilih kata bahasa Indonesia yang tepat!",b:"👂 Telinga Super",g:g3},
+{n:"Pulau Tiga Pintu",e:"🚪",d:"Pilih bahasa yang cocok untuk setiap tempat!",b:"🚪 Si Tepat Tempat",g:g4},
+{n:"Pulau Pasangan Kata",e:"🃏",d:"Cocokkan gambar dan kata daerah dengan bahasa Indonesianya!",b:"🃏 Si Ingatan Kuat",g:g5}
+];
+function frame(i){S.run++;clr();S.wi=i;S.miss=0;S.combo=0;
+ app.innerHTML=`<div class="top"><button class="ghost" onclick="map()" aria-label="Kembali">←</button><b>${WD[i].e} ${WD[i].n}</b><span id="sc">⭐ ${S.score}</span>${sndBtn()}</div><div class="bar"><i id="pg"></i></div><div id="st"></div>`;
+ WD[i].g()}
+
+/* Pilihan ganda bergaya game */
+function mc(items,mk,after){let i=0;
+ const rd=()=>{const it=items[i],m=mk(it);let lock=0,mm=0;prog(i/items.length*100);
+  $("#st").innerHTML=kiko(m.q)+(m.pre||"")+`<div class="${m.cls||""}">${m.o.map((o,j)=>`<button class="opt ${m.cls?"e":""}" data-j="${j}">${o.t}</button>`).join("")}</div><div id="fb"></div>`;
+  if(m.say)later(()=>{if(!say(m.say)){const f=$("#fb");if(f&&!lock)f.textContent="Kata dari Kiko: "+m.say}},300);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(lock)return;SFX.tap();const o=m.o[b.dataset.j];
+   if(o.ok){lock=1;b.classList.add("good");good();rec(m.c,!mm);if(m.on)m.on();$("#fb").innerHTML=m.ok;burst(b);if(m.say2)say(m.say2);later(()=>{i++;i<items.length?rd():(after||end)()},1600)}
+   else{b.classList.add("no");b.disabled=true;shake(b);bad();wr(o.bw);if(!mm){mm=1;S.miss++}}})};
+ rd()}
+
+/* Pulau 1: temukan kata nyasar, lalu ganti */
+function g1(){const w=L[S.lang].w,it=sh(av()).slice(0,N());let i=0;
+ const rd=()=>{const [k,e]=it[i],tk=T[k].split(" "),si=tk.findIndex(x=>x.includes("{w}")),sn=tk.map((x,j)=>x.replace("{w}",j?w[k]:cap(w[k])));
+  let lock=0,found=0,mm=0;prog(i/it.length*100);
+  const dr=()=>{$("#st").innerHTML=kiko(found?"Ketemu! Ganti dengan kata bahasa Indonesia yang tepat!":"Pakai Kaca Pembesar 🔍! Ketuk kata yang nyasar dari bahasa ibu.")+`<div class="card" style="text-align:center"><div class="big">${e}</div><div>${sn.map((x,j)=>`<button class="tk ${found&&j===si?"hot":""}" data-t="${j}">${x}</button>`).join(" ")}</div></div>`+(found?opts3(k).map(x=>`<button class="opt" data-o="${x}">${EM[x]} ${x}</button>`).join(""):"")+`<div id="fb"></div>`;
+   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(lock||found)return;SFX.tap();if(+b.dataset.t===si){found=1;SFX.pop();burst(b,"🔍");dr()}else{bad();shake(b);if(!mm){mm=1;S.miss++}}});
+   document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(lock)return;SFX.tap();const x=b.dataset.o;
+    if(x===k){lock=1;b.classList.add("good");good();rec("campur",!mm);learn(k);const fx=tk.map((t,j)=>t.replace("{w}",j?k:cap(k))).join(" ");$("#fb").innerHTML=`<div class="fb ok pop">${fx}<br><small>${w[k]} = ${k}</small></div>`;burst(b);say(fx);later(()=>{i++;i<it.length?rd():end()},2400)}
+    else{b.classList.add("no");b.disabled=true;shake(b);bad();wr(w[k]);if(!mm){mm=1;S.miss++}}})};
+  dr()};
+ rd()}
+
+/* Pulau 2: rapikan kalimat campur */
+const SUSUN=[["#ayah","#minum","#air","putih"],["Adik","#makan","nasi","goreng"],["Ibu","membeli","#ayam","di","pasar"],["Kami","pulang","ke","#rumah","nenek"],["#ibu","memasak","#ikan","di","dapur"],["Adik","#tidur","di","kamar"],["Gajah","itu","sangat","#besar"],["Semut","itu","sangat","#kecil"],["#ayah","membeli","#ayam","di","pasar"],["Aku","mau","#pulang","ke","#rumah"]];
+function g2(){const w=L[S.lang].w,ss=sh(SUSUN.filter(t=>t.every(x=>x[0]!=="#"||w[x.slice(1)]))).slice(0,S.hard?4:3);let i=0;
+ const rd=()=>{const t=ss[i],a=t.map((x,j)=>{const s=x[0]==="#"?x.slice(1):x;return j?s:cap(s)}),
+   mixed=t.map((x,j)=>x[0]==="#"?`<mark>${j?w[x.slice(1)]:cap(w[x.slice(1)])}</mark>`:(j?x:cap(x))).join(" "),pool=sh(a);let sel=[],lock=0,mm=0;prog(i/ss.length*100);
+  const dr=()=>{$("#st").innerHTML=kiko("Kalimat ini masih bercampur bahasa daerah. Susun kalimat bahasa Indonesianya!")+`<div class="card" style="text-align:center;font-size:1.3rem">${mixed}</div><div class="bridge">${a.map((_,j)=>`<span>${j<sel.length?"🪵":"▫️"}</span>`).join("")}</div><div class="ans">${sel.map((x,j)=>`<button class="chip" data-r="${j}">${pool[x]}</button>`).join("")}</div><div class="row">${pool.map((x,j)=>`<button class="chip pool" data-p="${j}" ${sel.includes(j)?"disabled":""}>${x}</button>`).join("")}</div><div id="fb"></div>`;
+   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(lock)return;SFX.tap();sel.splice(+b.dataset.r,1);dr()});
+   document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(lock)return;SFX.pop();sel.push(+b.dataset.p);dr();
+    if(sel.length===a.length){if(sel.map(x=>pool[x]).join(" ")===a.join(" ")){lock=1;good();rec("kalimat",!mm);burst($(".bridge"),"🪵");t.forEach(x=>{if(x[0]==="#")learn(x.slice(1))});$("#fb").innerHTML=`<div class="fb ok pop">“${a.join(" ")}.” Jembatan jadi! 🌉</div>`;say(a.join(" "));later(()=>{i++;i<ss.length?rd():end()},1900)}
+     else{bad();if(!mm){mm=1;S.miss++}lock=1;shake($(".ans"));later(()=>{sel=[];lock=0;dr()},700)}}})};
+  dr()};
+ rd()}
+
+/* Pulau 3: menyimak dan lafal */
+function g3(){const w=L[S.lang].w;
+ mc(sh(av()).slice(0,N()),([k])=>{const x=rnd(av().filter(v=>v[0]!==k))[0];
+  return{c:"lafal",q:"Dengarkan Kiko! Kata bahasa Indonesia mana yang Kiko ucapkan?",pre:`<button class="btn alt" onclick="say('${k}')">🔊 Dengar lagi</button>`,say:k,say2:k,o:sh([{t:`${EM[k]} ${k}`,ok:1},{t:`${EM[k]} ${w[k]}`,bw:w[k]},{t:`${EM[x]} ${x}`}]),ok:`<div class="fb ok pop">Kiko bilang “${k}”. Dalam bahasa ibumu: ${w[k]} 👂</div>`}})}
+
+/* Pulau 4: ketepatan situasi */
+function g4(){const R={d:"Di rumah, bahasa daerah paling akrab dan tepat. 🏠",i:"Di sini bahasa Indonesia membuat semua orang paham. 🇮🇩",k:"Kamu boleh memakai keduanya, sesuai lawan bicaramu. 🌈"};
+ const A=[{t:"🏠 Bahasa daerah",k:"d"},{t:"🏫 Bahasa Indonesia",k:"i"},{t:"🌈 Keduanya boleh",k:"k"}];
+ mc(sh(SCN).slice(0,N()),s=>({c:"situasi",q:"Antar tokoh ke pintu yang tepat! Bahasa apa yang cocok?",pre:`<div class="card" style="text-align:center"><div class="big">${s[0]}</div>${s[1]}</div>`,o:A.map(a=>({t:a.t,ok:a.k===s[2]})),ok:`<div class="fb ok pop">${R[s[2]]}</div>`}))}
+
+/* Pulau 5: memori kartu, cocokkan gambar + kata daerah dengan kata Indonesia */
+function g5(){const w=L[S.lang].w,it=sh(av()).slice(0,S.hard?8:6),pm={};let first=null,lock=1,n=0;
+ const cards=sh(it.flatMap(([k,e])=>[{k,t:`<span class="big2">${e}</span><br>${w[k]}`},{k,t:`<b>${k}</b>`}]));
+ $("#st").innerHTML=kiko("Hafalkan kartunya! Lalu cocokkan gambar dan kata "+L[S.lang].s+" dengan kata bahasa Indonesianya.")+`<div class="mem" ${S.hard?'style="grid-template-columns:repeat(4,1fr)"':""}>${cards.map((c,j)=>`<button class="mc up" data-j="${j}" aria-label="Kartu"><span class="fr">❓</span><span class="bk">${c.t}</span></button>`).join("")}</div>`;
+ later(()=>{document.querySelectorAll(".mc").forEach(x=>x.classList.remove("up"));lock=0;SFX.pop();$("#st .bub").textContent="Balik dua kartu yang pasangannya cocok!"},S.hard?2200:3200);
+ document.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{if(lock||b.classList.contains("up"))return;SFX.pop();b.classList.add("up");const c=cards[b.dataset.j];
+  if(!first){first=b;return}
+  const a=first,f=cards[a.dataset.j];first=null;
+  if(f.k===c.k){[a,b].forEach(x=>x.classList.add("done"));good();rec("pasangan",!pm[c.k]);learn(c.k);burst(b);say(c.k);n++;prog(n/it.length*100);if(n===it.length)later(end,1100)}
+  else{bad();pm[f.k]=pm[c.k]=1;S.miss+=1/3;wr(w[f.k]);wr(w[c.k]);lock=1;shake(a);shake(b);later(()=>{a.classList.remove("up");b.classList.remove("up");lock=0},900)}})}
+
+/* ===== LAYAR ===== */
+function home(){S.run++;clr();
+ app.innerHTML=`<div class="hero pop"><div class="sun">🔍🦜🚢</div><h1>Detektif Bahasa</h1><h2>Misi Kata Nyasar</h2><p>Badai membawa kata-kata bahasa ibu nyasar ke Pulau Bahasa Indonesia! Jadilah Detektif Cilik dan bantu Kiko menemukannya.</p></div>
+ <div class="card"><b>Siapa namamu, Detektif?</b><input id="nm" maxlength="20" placeholder="Tulis namamu" value="${S.name}" autocomplete="off"></div>
+ <div class="card"><b>Pilih bahasa ibumu</b><div class="row" style="margin-top:8px">${Object.keys(L).map(k=>`<button class="lang" aria-pressed="${k===S.lang}" onclick="pickL('${k}')"><span style="font-size:2rem">${L[k].f}</span><b>${L[k].n}</b></button>`).join("")}</div></div>
+ <div class="card"><b>Pilih tantanganmu</b><div class="row" style="margin-top:8px"><button class="lang" aria-pressed="${!S.hard}" onclick="lv(0)"><b>🌱 Santai</b><small>5 soal tiap pulau</small></button><button class="lang" aria-pressed="${S.hard}" onclick="lv(1)"><b>🔥 Tantangan</b><small>8 soal, pilihan lebih banyak</small></button></div></div>
+ <button class="btn alt" onclick="go()">Mulai misi 🚀</button>
+ <small>Bahasa ibu bukan kesalahan. Detektif hanya belajar menemukan pengaruhnya dan memilih bahasa yang tepat (H. Douglas Brown: transfer dan interferensi). Kosakata contoh perlu diperiksa penutur asli sebelum dipakai di kelas.</small>`}
+function lv(h){SFX.tap();S.hard=!!h;S.name=hit($("#nm").value);home()}
+function pickL(k){SFX.tap();S.name=hit($("#nm").value);S.lang=k;home()}
+function go(){S.name=hit($("#nm").value)||"Detektif";S.done={};S.score=0;S.st={};S.wrong={};S.tr={};S.mine=[];S.book={};ac();SFX.good();bgm(!mute);map()}
+function map(){S.run++;clr();
+ const open=()=>1;
+ app.innerHTML=`<div class="top"><button class="ghost" onclick="home()">← Bahasa</button><span>⭐ ${S.score}</span>${sndBtn()}</div>
+ ${kiko(`Halo, Detektif ${S.name}! Pilih pulau mana saja yang kamu suka! Bahasa ibumu: ${L[S.lang].n}.`)}
+ <div class="ship">🚢 ${WD.map((_,i)=>S.done[i]?"🏝️":"🔹").join(" ")}</div>
+ ${WD.map((w,i)=>`<button class="wd" ${open(i)?`onclick="SFX.tap();frame(${i})"`:"disabled"}><span class="em">${open(i)?w.e:"🔒"}</span><span><b>${i+1}. ${w.n}</b><small>${w.d}</small></span><span class="st">${"⭐".repeat(S.done[i]||0)}</span></button>`).join("")}
+ <button class="btn alt" onclick="bookV()">📒 Buku Catatan Detektif</button>${Object.keys(S.done).length?`<button class="btn" onclick="finale()">🏆 Sertifikat dan Laporan</button>`:""}`}
+function bookV(){const w=L[S.lang].w,b=V.filter(v=>S.book[S.lang+":"+v[0]]),t=Object.keys(S.tr);
+ app.innerHTML=`<div class="top"><button class="ghost" onclick="map()">← Peta</button><b>📒 Buku Catatan</b>${sndBtn()}</div>
+ <div class="card"><b>Kata yang sudah kamu temukan</b>${b.length?`<div class="book">${b.map(v=>`<div>${v[1]} <b>${w[v[0]]}</b><small>= ${v[0]}</small></div>`).join("")}</div>`:"<br>Belum ada. Mainkan pulau mana saja!"}</div>`}
+
+const PUJI=["Kamu berani mencoba, itu sudah hebat! Ayo main lagi supaya bintangmu bertambah!","Keren sekali, Detektif! Sedikit lagi bintangmu penuh!","Luar biasa! Detektif sejati, Kiko bangga padamu!"];
+function end(){S.run++;clr();
+ const st=S.miss<=1?3:S.miss<=3?2:1;S.done[S.wi]=Math.max(S.done[S.wi]||0,st);const all=WD.every((_,i)=>S.done[i]);
+ SFX.win();confetti();for(let i=0;i<st;i++)setTimeout(SFX.star,500+i*250);
+ app.innerHTML=`<div class="hero"><div class="stars">${[...Array(st)].map((_,i)=>`<span style="animation-delay:${i*.25}s">⭐</span>`).join("")}</div><h1>${S.name}, kamu hebat!</h1><p>${PUJI[st-1]}</p></div>
+ <div class="card" style="text-align:center">Lencana baru:<br><b style="font-size:1.4rem">${WD[S.wi].b}</b><br><small>Skor: ⭐ ${S.score}</small></div>
+ ${all?`<button class="btn alt" onclick="finale()">Menuju Festival 🎪</button>`:`<button class="btn alt" onclick="map()">Pilih pulau lain 🗺️</button>`}
+ <button class="btn" onclick="frame(${S.wi})">Main lagi 🔁</button>`}
+function finale(){S.run++;clr();
+ const n=Object.values(S.done).reduce((a,b)=>a+b,0),ttl=n>=13?"Detektif Emas 🥇":n>=9?"Detektif Perak 🥈":"Detektif Perunggu 🥉";
+ const rows=Object.keys(CAT).map(c=>{const [a,b]=S.st[c]||[0,0],p=b?Math.round(a/b*100):0;return{c,b,p,h:`<div class="rp"><span>${CAT[c]}</span><span class="rb"><i style="width:${p}%"></i></span><b>${b?p+"%":"-"}</b></div>`}});
+ const act=rows.filter(r=>r.b),low=act.sort((x,y)=>x.p-y.p)[0],ww=Object.keys(S.wrong).sort((x,y)=>S.wrong[y]-S.wrong[x]).slice(0,3);
+ SFX.win();confetti();setTimeout(confetti,1500);
+ app.innerHTML=`<div class="hero pop"><div class="sun">🎪🦜🎉</div><h1>Selamat, ${S.name}!</h1><p>${WD.every((_,i)=>S.done[i])?"Semua kata nyasar sudah kembali. Pulau Bahasa Indonesia dan Pulau Bahasa Ibu kini berteman!":"Kamu sudah menyelesaikan "+Object.keys(S.done).length+" dari 5 pulau. Lanjutkan petualanganmu kapan saja!"}</p></div>
+ <div class="cert"><small>Sertifikat Detektif Bahasa</small><div class="nm">${S.name}</div><b>${ttl}</b><p>⭐ ${n} dari 15 bintang<br>🏆 Skor ${S.score}<br>📖 ${V.filter(v=>S.book[S.lang+":"+v[0]]).length} kata ditemukan</p><div>${WD.map(w=>w.b).join("<br>")}</div></div>
+ <div class="card">🦜 <b>Pesan Kiko:</b> Bahasa ${L[S.lang].s} itu hebat, bahasa Indonesia juga hebat. Kamu bisa memakai keduanya di tempat yang tepat. Terima kasih sudah bermain!</div>
+ <div class="card"><b>📋 Laporan untuk Guru</b><small>Ketepatan pada percobaan pertama, bahasa ibu: ${L[S.lang].s}</small>${rows.map(r=>r.h).join("")}
+ <p>${ww.length?`Kata daerah yang masih sering terbawa: <b>${ww.map(x=>x+" ("+S.wrong[x]+"x)").join(", ")}</b>.`:"Tidak ada kata daerah yang sering terbawa."} ${low&&low.p<80?`Perlu latihan lagi: <b>${CAT[low.c]}</b>.`:"Semua aspek sudah baik."}</p></div>
+ <button class="btn alt" onclick="map()">Main lagi 🗺️</button><button class="btn" onclick="home()">Pilih bahasa lain</button>`}
+home();
+</script>
+</body>
+</html>
